@@ -6,8 +6,6 @@
   NODE_VERSION = "24"
   # bun.lock is lockfile v2, which older Bun can't read.
   BUN_VERSION = "1.4.5"
-  # The Next.js plugin is still enabled in the Netlify UI from the old site; this is Astro now.
-  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # Vite fingerprints everything in /_astro, so it can be cached forever.
 [[headers]]
