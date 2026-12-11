@@ -1,0 +1,167 @@
+---
+import { channels } from "../data/content";
+import { coverSrcset } from "../lib/cover";
+
+// Thumbnails pinned around the centred line. x/y: centre of each card, % of the slide (mx/my on phones).
+const spots = [
+  { x: 17, y: 27, mx: 27, my: 23, r: -5 },
+  { x: 83, y: 25, mx: 73, my: 23, r: 4 },
+  { x: 14, y: 73, mx: 26, my: 70, r: 3 },
+  { x: 50, y: 85, mx: 50, my: 87, r: -2 },
+  { x: 86, y: 74, mx: 74, my: 70, r: -4 },
+];
+const delay = (i: number) => `${(i * 0.137) % 0.48}s`;
+---
+
+<section
+  class="slide tech"
+  data-slide="tech"
+  data-title="good stuff (tech)"
+  data-color="pink"
+>
+  <div class="variant" data-out="sweep">
+    <div class="tech__center">
+      <p class="aside tech__kicker">// press subscribe, they earned it</p>
+      <h2 class="t-l tech__title">
+        And if you're into tech, here are some of my favourite places.
+      </h2>
+    </div>
+    <div class="scatter">
+      {channels.map((c, i) => {
+        const p = spots[i];
+        return (
+          <a
+            class="pos tech__ch"
+            href={c.url}
+            target="_blank"
+            rel="noopener"
+            style={`--x:${p.x}%;--y:${p.y}%;--mx:${p.mx}%;--my:${p.my}%`}
+          >
+            <span class="tech__card" style={`rotate:${p.r}deg`}>
+              <span class="tech__thumb">
+                <img src={c.cover} srcset={coverSrcset(c.cover)} sizes="(max-width: 720px) 42vw, 19rem" alt="" loading="lazy" decoding="async" />
+                <span class="tech__play" aria-hidden="true">
+                  ▶
+                </span>
+              </span>
+              <span class="tech__label">
+                <b class="jitter" style={`--d:-${delay(i)}`}>
+                  {c.source} ↗
+                </b>
+                <span class="tech__vid">{c.title}</span>
+              </span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech__center {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    translate: -50% -50%;
+    width: min(46rem, 44vw);
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    text-align: center;
+  }
+  .tech__kicker {
+    opacity: 0.6;
+  }
+  .tech__title {
+    font-size: clamp(1.75rem, 3.4vw, 3.6rem);
+  }
+  .tech__ch {
+    width: clamp(12rem, 19vw, 19rem) !important;
+    height: auto !important;
+    text-decoration: none;
+  }
+  .tech__card {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .tech__thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 3px solid var(--slide-ink);
+    box-shadow: 6px 6px 0 var(--slide-ink);
+    transition:
+      translate 0.12s,
+      box-shadow 0.12s;
+  }
+  .tech__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tech__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1rem;
+    color: var(--slide-bg);
+    background: var(--slide-ink);
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+  .tech__ch:hover .tech__thumb {
+    translate: -3px -3px;
+    box-shadow: 9px 9px 0 var(--slide-ink);
+  }
+  .tech__ch:hover .tech__play {
+    opacity: 1;
+  }
+  .tech__label {
+    display: grid;
+    justify-items: start;
+    gap: 0.3rem;
+  }
+  .tech__label b {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: var(--fs-aside);
+    background: var(--slide-ink);
+    color: var(--slide-bg);
+  }
+  .tech__vid {
+    font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+    line-height: 1.25;
+    opacity: 0.8;
+  }
+
+  /* Phones: two cards above the line, three below; video titles hide to keep them short. */
+  @media (max-width: 720px) {
+    .tech__center {
+      width: 88vw;
+    }
+    .tech__title {
+      font-size: clamp(1.4rem, 6.5vw, 2rem);
+    }
+    .scatter > .tech__ch {
+      left: var(--mx);
+      top: var(--my);
+      width: 42vw !important;
+    }
+    .tech__thumb {
+      border-width: 2px;
+      box-shadow: 4px 4px 0 var(--slide-ink);
+    }
+    .tech__vid {
+      display: none;
+    }
+  }
+</style>

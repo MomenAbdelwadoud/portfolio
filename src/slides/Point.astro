@@ -1,0 +1,76 @@
+---
+import PixelIcon from "../components/PixelIcon.astro";
+import { points, type Point } from "../data/content";
+
+// One of the "what actually matters" slides: one huge centred word in plain ink.
+// They hand over to each other with a plain push, so the four read as one series.
+interface Props {
+  point: Point;
+  index: number;
+}
+const { point, index } = Astro.props;
+const count = `${String(index + 1).padStart(2, "0")} / ${String(points.length).padStart(2, "0")}`;
+---
+
+<section class="slide point" data-slide={point.id} data-title={point.word.toLowerCase()} data-color={point.color}>
+  <div class="variant" data-out="push">
+    <div class="point__center">
+      <div class="point__icon"><div class="jitter"><PixelIcon name={point.icon} /></div></div>
+      <p class="aside point__count">{count}</p>
+      <h2 class="t-hero point__word" style={`--n:${point.word.length}`}><span class="point__text">{point.word}</span></h2>
+      {point.lines.map((l) => <p class="t-m point__line">{l}</p>)}
+      {
+        point.watch && (
+          <a class="aside point__watch" href={point.watch.url} target="_blank" rel="noopener">
+            ▶ interesting watch: {point.watch.title}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .point__center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 1.1rem;
+    padding: 4.5rem 8vw 2rem;
+  }
+  /* popIn animates the wrapper; the jitter's own keyframes would override a transform on it. */
+  .point__icon {
+    width: clamp(3.5rem, 7vw, 7rem);
+    aspect-ratio: 1;
+  }
+  .point__icon .jitter {
+    width: 100%;
+    height: 100%;
+  }
+  .point__word {
+    white-space: nowrap;
+    /* Long words shrink to stay on screen (the condensed bold runs ~0.5em a glyph). */
+    font-size: min(clamp(3.5rem, 13vw, 15rem), calc(88vw / (var(--n) * 0.5)));
+  }
+  .point__line {
+    max-width: 30em;
+  }
+  .point__line + .point__line {
+    opacity: 0.85;
+  }
+  .point__watch {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid currentColor;
+    box-shadow: 3px 3px 0 currentColor;
+    text-decoration: none;
+  }
+  .point__watch:hover {
+    background: var(--slide-ink);
+    color: var(--slide-bg);
+  }
+</style>

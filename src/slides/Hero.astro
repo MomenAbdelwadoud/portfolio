@@ -1,0 +1,113 @@
+---
+import PixelIcon from "../components/PixelIcon.astro";
+import type { IconName } from "../lib/pixel-icons";
+
+// x/y: desktop position (% of the slide). mx/my: phone position, where the name needs the
+// middle band so the icons gather above and below it.
+type Placed = { name: IconName; x: number; y: number; mx: number; my: number; s: number; r: number };
+
+const scatter: Placed[] = [
+  { name: "laptop", x: 13, y: 24, mx: 18, my: 18, s: 88, r: -6 },
+  { name: "terminal", x: 37, y: 17, mx: 50, my: 13, s: 60, r: -3 },
+  { name: "chip", x: 66, y: 16, mx: 82, my: 19, s: 62, r: 6 },
+  { name: "knight", x: 87, y: 26, mx: 66, my: 27, s: 76, r: 8 },
+  { name: "arch", x: 7, y: 55, mx: 32, my: 28, s: 56, r: 0 },
+  { name: "ramen", x: 93, y: 53, mx: 84, my: 78, s: 62, r: -4 },
+  { name: "gamepad", x: 19, y: 80, mx: 20, my: 80, s: 84, r: 5 },
+  { name: "sword", x: 79, y: 78, mx: 55, my: 76, s: 74, r: -14 },
+  { name: "code", x: 50, y: 85, mx: 38, my: 88, s: 64, r: 4 },
+];
+
+const delay = (i: number) => `${(i * 0.137) % 0.48}s`;
+---
+
+<section class="slide hero" data-slide="hero" data-title="hello" data-color="paper">
+  <div class="variant hero-a" data-out="zoom">
+    <div class="scatter" aria-hidden="true">
+      {
+        scatter.map((p, i) => (
+          <div class="pos" style={`--x:${p.x}%;--y:${p.y}%;--mx:${p.mx}%;--my:${p.my}%;--s:${p.s}px`}>
+            <div class="jitter" style={`--r:${p.r}deg;--d:-${delay(i)}`}>
+              <PixelIcon name={p.name} />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="hero-a__center">
+      <p class="aside hero-a__hello">&gt; hello, world</p>
+      <h1 class="t-hero hero-a__name">Momen <br class="hero-a__br" />Elkhalifa</h1>
+      <p class="t-l pixel hero-a__line">
+        <span class="hero-a__type">I build </span><span data-zoom><span class="hero-a__type">software</span></span><span class="hero-a__type">.</span><span class="caret">_</span>
+      </p>
+    </div>
+  </div>
+
+  <p class="aside hero__cat-hint" aria-hidden="true">(don't wake the cat)</p>
+</section>
+
+<style>
+  .hero__cat-hint {
+    position: absolute;
+    right: calc(var(--gutter) + 4.5rem);
+    bottom: calc(var(--gutter) + 0.6rem);
+    opacity: 0.55;
+  }
+  .hero-a__center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 1.4rem;
+    padding: 0 var(--gutter);
+  }
+  .hero-a__name {
+    white-space: nowrap;
+  }
+  .hero-a__br {
+    display: none;
+  }
+  .hero-a__line {
+    margin: 0;
+    font-size: var(--fs-l);
+    white-space: nowrap;
+  }
+  .hero-a__line [data-zoom] {
+    color: var(--accent);
+  }
+
+  /* Phones and narrow windows: the name stacks, icons move to bands above and below it. */
+  @media (max-width: 720px) {
+    .hero-a__name {
+      font-size: clamp(3.5rem, 19vw, 7rem);
+      line-height: 0.9;
+    }
+    .hero-a__br {
+      display: inline;
+    }
+    .hero-a__line {
+      font-size: clamp(1.5rem, 7.5vw, 2.5rem);
+    }
+    .hero-a__center {
+      gap: 1rem;
+    }
+    .scatter > .pos {
+      left: var(--mx);
+      top: var(--my);
+      width: calc(var(--s) * 0.62);
+      height: calc(var(--s) * 0.62);
+    }
+    .hero__cat-hint {
+      right: auto;
+      left: var(--gutter);
+    }
+  }
+  @media (max-width: 720px) and (max-height: 640px) {
+    .scatter > .pos {
+      width: calc(var(--s) * 0.48);
+      height: calc(var(--s) * 0.48);
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+import { skillsNobodyNeeds } from "../data/content";
+---
+
+<section class="slide good-at" data-slide="good-at" data-title="good at" data-color="orange">
+  <!-- the usual skills cloud shows up, then gets redacted -->
+  <div class="variant good-a" data-out="blocks">
+    <div class="good-a__center">
+      <h2 class="t-xl good-a__l1">And that's exactly what I'm good at.</h2>
+      <ul class="good-a__chips" aria-hidden="true">
+        {
+          skillsNobodyNeeds.map((s) => (
+            <li class="good-a__chip">
+              <span>{s}</span>
+              <i />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="t-m good-a__l2">
+        I'm not going to list the frameworks I use or the skills every developer portfolio has. You already know them.
+      </p>
+      <p class="aside good-a__ai">…and AI can write in them all.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .good-a__center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 2.2rem;
+    padding: 0 8vw;
+  }
+  .good-a__chips {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    max-width: 72rem;
+  }
+  .good-a__chip {
+    position: relative;
+    padding: 0.35rem 0.7rem;
+    border: 2px solid currentColor;
+    font-family: var(--font-mono);
+    font-size: clamp(0.8rem, 1.15vw, 1.1rem);
+  }
+  .good-a__chip i {
+    position: absolute;
+    inset: -2px;
+    background: var(--slide-ink);
+    transform-origin: 0 50%;
+  }
+  .good-a__l2 {
+    max-width: 30em;
+  }
+  .good-a__ai {
+    margin-top: -1.4rem;
+    opacity: 0.7;
+  }
+
+  /* Phones: fewer, smaller chips so the slide fits under the nav. */
+  @media (max-width: 720px) {
+    .good-a__center {
+      gap: 1.3rem;
+      padding: 4.5rem 5vw 1rem;
+    }
+    .good-a__l1 {
+      font-size: 2rem;
+    }
+    .good-a__chips {
+      gap: 0.35rem;
+    }
+    .good-a__chip {
+      padding: 0.2rem 0.45rem;
+      font-size: 0.72rem;
+    }
+    .good-a__chip:nth-child(n + 33) {
+      display: none;
+    }
+    .good-a__l2 {
+      font-size: 1rem;
+    }
+    .good-a__ai {
+      margin-top: -0.6rem;
+    }
+  }
+</style>

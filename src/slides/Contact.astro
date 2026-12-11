@@ -1,0 +1,169 @@
+---
+import PixelIcon from "../components/PixelIcon.astro";
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<section class="slide contact" data-slide="contact" data-title="say hi" data-color="paper">
+  <!-- portrait on the left, a short pitch and the buttons on the right -->
+  <div class="variant contact-a">
+    <figure class="contact-a__photo">
+      <img src="/me.webp" alt="Pixel portrait of Momen in a grey hoodie" width="720" height="960" />
+      <figcaption class="aside">fig. 1 — the guy who built this</figcaption>
+    </figure>
+    <div class="contact-a__copy">
+      <p class="aside">// that's the tour</p>
+      <h2 class="t-hero contact-a__title">Let's build something.</h2>
+      <p class="t-m contact-a__line">Open to roles, projects and good conversations. Email works best.</p>
+      <div class="contact-actions">
+        <a class="contact-btn contact-btn--main" href={`mailto:${site.email}`}><span class="contact-ic"><PixelIcon name="mail" /></span>{site.email}</a>
+        <button class="contact-btn" type="button" data-open-work><span class="contact-ic"><PixelIcon name="briefcase" /></span>Resume</button>
+        <a class="contact-btn" href={site.github} target="_blank" rel="noopener"><span class="contact-ic"><PixelIcon name="github" /></span>GitHub</a>
+        <a class="contact-btn" href={site.linkedin} target="_blank" rel="noopener"><span class="contact-ic"><PixelIcon name="linkedin" /></span>LinkedIn</a>
+      </div>
+    </div>
+    <p class="aside contact-foot">© {year} {site.name} · built with Astro, GSAP and a suspicious number of prompts</p>
+  </div>
+</section>
+
+<style>
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.1rem;
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: clamp(0.85rem, 1.05vw, 1.05rem);
+    color: inherit;
+    background: var(--slide-bg);
+    border: 3px solid currentColor;
+    box-shadow: 4px 4px 0 currentColor;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      translate 0.1s,
+      box-shadow 0.1s;
+  }
+  .contact-btn:hover {
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0 currentColor;
+  }
+  .contact-btn:active {
+    translate: 4px 4px;
+    box-shadow: 0 0 0 currentColor;
+  }
+  .contact-btn--main {
+    background: var(--accent);
+    color: var(--c-paper-ink);
+  }
+  .contact-ic {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  .contact-foot {
+    position: absolute;
+    left: 50%;
+    bottom: var(--gutter);
+    translate: -50% 0;
+    white-space: nowrap;
+    opacity: 0.6;
+  }
+
+  .contact-a__photo {
+    position: absolute;
+    left: 8vw;
+    top: 50%;
+    translate: 0 -50%;
+    /* The portrait is 3:4, so 46vh wide keeps it under ~62% of the window height. */
+    width: min(30vw, 26rem, 46vh);
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+    rotate: -3deg;
+  }
+  .contact-a__photo img {
+    width: 100%;
+    height: auto;
+    border: 4px solid var(--slide-ink);
+    box-shadow: 10px 10px 0 var(--slide-ink);
+    image-rendering: pixelated;
+  }
+  .contact-a__photo figcaption {
+    opacity: 0.6;
+  }
+  .contact-a__copy {
+    position: absolute;
+    left: 46vw;
+    right: 6vw;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    gap: 1.6rem;
+    justify-items: start;
+  }
+  .contact-a__title {
+    font-size: clamp(3.5rem, 8vw, 9rem);
+  }
+  .contact-a__line {
+    max-width: 26em;
+  }
+
+  /* Phones: the pitch, then the portrait right under it, then the footer (which wraps). */
+  @media (max-width: 720px) {
+    .contact-a {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      padding: calc(var(--gutter) + 4.5rem) var(--gutter) 0;
+    }
+    .contact-a__copy {
+      position: static;
+      translate: none;
+      gap: 1rem;
+    }
+    .contact-a__title {
+      font-size: clamp(2.5rem, 12vw, 3.5rem);
+    }
+    .contact-actions {
+      gap: 0.6rem;
+    }
+    .contact-btn {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      box-shadow: 3px 3px 0 currentColor;
+    }
+    .contact-a__photo {
+      order: 1;
+      position: static;
+      translate: none;
+      width: auto;
+      justify-content: start;
+      grid-template-columns: 32vw auto;
+      align-items: end;
+      gap: 0.9rem;
+    }
+    .contact-a__photo img {
+      border-width: 3px;
+      box-shadow: 6px 6px 0 var(--slide-ink);
+    }
+    .contact-a__photo figcaption {
+      max-width: 11em;
+      font-size: 0.75rem;
+    }
+    .contact-foot {
+      left: var(--gutter);
+      right: var(--gutter);
+      translate: none;
+      white-space: normal;
+      font-size: 0.7rem;
+    }
+  }
+</style>

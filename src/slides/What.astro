@@ -1,0 +1,59 @@
+---
+import { lastCommit } from "../lib/last-commit";
+const commit = lastCommit();
+---
+
+<section class="slide what" data-slide="what" data-title="so what is this?" data-color="orange">
+  <!-- centred question, answer blurs in, commit line types itself -->
+  <div class="variant what-a" data-out="blocks">
+    <div class="what-a__center">
+      <h2 class="t-xl what-a__q">So what is this?</h2>
+      <p class="t-l what-a__a">
+        A place to share my opinions, notes to self, and a personal portfolio <span class="pixel what-a__guess">(I guess)</span>.
+      </p>
+    </div>
+    <p class="aside what-a__commit">Last commit: by {commit.author} {commit.when}</p>
+  </div>
+</section>
+
+<style>
+  .what-a__guess,
+  .what-b__guess,
+  .what-c__guess {
+    white-space: nowrap;
+  }
+
+  .what-a__center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 2.5rem;
+    padding: 0 var(--gutter);
+  }
+  .what-a__a {
+    max-width: 18em;
+  }
+  .what-a__guess {
+    font-size: 0.7em;
+    opacity: 0.8;
+  }
+  .what-a__commit {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--gutter) + 1rem);
+    translate: -50% 0;
+    white-space: nowrap;
+    opacity: 0.8;
+  }
+  @media (max-width: 720px) {
+    .what-a__commit {
+      width: 88vw;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
+</style>

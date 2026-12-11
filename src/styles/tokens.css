@@ -1,0 +1,85 @@
+/*
+ * Design tokens. Fonts and palette are placeholders until the final picks;
+ * everything else reads from these variables, so swapping them here is enough.
+ */
+
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Bricolage Grotesque Variable", "IBM Plex Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+  --font-pixel: "Geist Pixel", "Departure Mono", ui-monospace, monospace;
+  --font-mono: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type scale: hero > xl > l > m > aside */
+  --fs-hero: clamp(3.5rem, 11vw, 13rem);
+  --fs-xl: clamp(2.5rem, 7vw, 7.5rem);
+  --fs-l: clamp(1.75rem, 4.2vw, 4.25rem);
+  --fs-m: clamp(1.125rem, 1.9vw, 1.75rem);
+  --fs-aside: clamp(0.75rem, 0.95vw, 0.9375rem);
+
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --pixel: 4px;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2ede4;
+  --ink: #17161a;
+  --muted: #6e6a63;
+  --accent: #ff5b3a;
+
+  --c-paper: #f2ede4;
+  --c-paper-ink: #17161a;
+  --c-blue: #2b44ff;
+  --c-blue-ink: #f2ede4;
+  --c-tomato: #ff5b3a;
+  --c-tomato-ink: #17161a;
+  --c-orange: #ff8a1f;
+  --c-orange-ink: #17161a;
+  --c-lilac: #b7a4ff;
+  --c-lilac-ink: #17161a;
+  --c-lime: #d4f26a;
+  --c-lime-ink: #17161a;
+  --c-yellow: #ffd23f;
+  --c-yellow-ink: #17161a;
+  --c-pink: #ffa3cf;
+  --c-pink-ink: #17161a;
+  --c-mint: #7fe0c0;
+  --c-mint-ink: #17161a;
+  --c-night: #17161a;
+  --c-night-ink: #f2ede4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121115;
+  --ink: #eee8dd;
+  --muted: #8f897f;
+  --accent: #ff6b4a;
+
+  --c-paper: #121115;
+  --c-paper-ink: #eee8dd;
+  --c-blue: #2336d6;
+  --c-blue-ink: #eee8dd;
+  --c-tomato: #d94a2c;
+  --c-tomato-ink: #121115;
+  --c-orange: #e0700f;
+  --c-orange-ink: #121115;
+  --c-lilac: #5b48b8;
+  --c-lilac-ink: #eee8dd;
+  --c-lime: #9cc23a;
+  --c-lime-ink: #121115;
+  --c-yellow: #d9a91c;
+  --c-yellow-ink: #121115;
+  --c-pink: #b54a83;
+  --c-pink-ink: #eee8dd;
+  --c-mint: #2b8f70;
+  --c-mint-ink: #eee8dd;
+  --c-night: #000000;
+  --c-night-ink: #eee8dd;
+}

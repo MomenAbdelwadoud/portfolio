@@ -1,19 +1,25 @@
-# My Personal Portfolio
+# momen.codes
 
-![Portfolio Preview](./Design/image.png)
+Personal site: full-screen slides that play one step per scroll, built with Astro and GSAP (SplitText).
 
-## View it from [here](https://momen.codes)
+## Run
 
-## Tech Stack
+```sh
+bun install
+bun dev        # http://localhost:4321
+bun run build  # static output in dist/
+```
 
-1. **Frontend**: NextJS, ReactJS, Tailwind CSS
-2. **UI Components**: MUI, Shadcn
-3. **Languages**: TypeScript, JavaScript
-4. **Animation**: Framer Motion
-5. **Backend/DB**: Django, Pocketbase (Used in projects)
+## How it's put together
 
-## How to run locally
+- `src/pages/index.astro`: the slides, in order. Each slide is a fixed layer in `#stage`.
+- `src/scripts/engine.ts`: one paused timeline for the whole page, split into steps by "rest" points. A wheel flick, swipe or arrow key plays the next step at its own speed.
+- `src/scripts/slides/*.ts`: per-slide animation; each `rest()` ends a step (one "→" in the content).
+- `src/scripts/transitions.ts`: slide-to-slide transitions (`zoom`, `blocks`, `sweep`, `shutter`, `push`), picked with `data-out` on the slide's `.variant` layer.
+- `src/styles/tokens.css`: fonts, type scale and palette (light/dark, one flat colour per chapter).
+- `src/lib/pixel-icons.ts`: hand-drawn 16×16 icons.
+- `/archive`: the previous portfolio (React), not linked from the site.
 
-1. Clone the repo.
-2. Run `npm install` to get all the dependencies.
-3. run `npx next dev` and go to `localhost:3000`.
+## Review aids
+
+`/?splash` replays the splash.

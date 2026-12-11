@@ -1,0 +1,94 @@
+---
+import "@fontsource-variable/bricolage-grotesque/wdth.css";
+import "@fontsource/departure-mono";
+import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+import "../styles/site.css";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.title, description = site.description } = Astro.props;
+
+// Tells search engines who this page is about, and links the profiles that are also him.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.fullName,
+  alternateName: site.name,
+  url: `${site.url}/`,
+  image: `${site.url}/me.webp`,
+  jobTitle: "Software Developer",
+  email: `mailto:${site.email}`,
+  sameAs: [site.github, site.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.fullName} />
+    <link rel="canonical" href={`${site.url}/`} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f2ede4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121115" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="preload"
+      href="/fonts/GeistPixel-Square.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.url}/og.png`} />
+    <meta name="twitter:image:alt" content={site.ogAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+
+    <!-- Theme and the once-per-session splash, decided before first paint. -->
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        const q = new URLSearchParams(location.search);
+        const get = (k) => {
+          try {
+            return localStorage.getItem(k);
+          } catch {
+            return null;
+          }
+        };
+
+        d.dataset.theme = get("theme") || "light";
+
+        let seen = null;
+        try {
+          seen = sessionStorage.getItem("splash-seen");
+        } catch {}
+        if (!seen || q.has("splash")) d.classList.add("show-splash");
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

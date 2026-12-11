@@ -1,0 +1,24 @@
+---
+import PixelIcon from "./PixelIcon.astro";
+import { site } from "../data/site";
+---
+
+<header class="nav">
+  <div class="nav__left">
+    <a class="nav__brand" href="#" data-home>momen.codes</a>
+    <span class="nav__chapter" data-chapter></span>
+  </div>
+  <div class="nav__right">
+    <a class="nav__icon" href={site.github} target="_blank" rel="noopener" aria-label="GitHub">
+      <PixelIcon name="github" />
+    </a>
+    <a class="nav__icon" href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+      <PixelIcon name="linkedin" />
+    </a>
+    <button class="nav__btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">dark</button>
+    <button class="nav__btn" type="button" data-index-toggle aria-expanded="false" aria-controls="index">index</button>
+  </div>
+</header>
+<nav class="index" id="index" aria-label="Chapters" hidden>
+  <ol data-index-list></ol>
+</nav>

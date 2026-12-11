@@ -1,0 +1,119 @@
+---
+import PixelIcon from "../components/PixelIcon.astro";
+import { timeline } from "../data/timeline";
+
+const delay = (i: number) => `${(i * 0.137) % 0.48}s`;
+const first = String(timeline[0].year).split("");
+// git log graph: 2019–2020 sit on a side branch that merges back before 2021.
+const branched = new Set([2019, 2020]);
+---
+
+<section class="slide timeline" data-slide="timeline" data-title="timeline" data-color="yellow">
+  <!-- a horizontal rail that slides under a fixed marker, one stop per scroll -->
+  <div class="variant tl-a" data-out="shutter">
+    <header class="tl-a__head">
+      <p class="aside">// timeline, abridged</p>
+      <h2 class="t-xl tl-a__title">How it started</h2>
+    </header>
+    <div class="tl-a__marker pixel" aria-hidden="true">▼</div>
+    <div class="tl-a__rail" aria-hidden="true"></div>
+    <ol class="tl-a__track">
+      {
+        timeline.map((m, i) => (
+          <li class="tl-a__stop">
+            <div class="tl-a__icon jitter" style={`--d:-${delay(i)}`}>
+              <PixelIcon name={m.icon} />
+            </div>
+            <span class="tl-a__dot" />
+            <span class="pixel tl-a__year">{m.year}</span>
+            <p class="t-m tl-a__text">{m.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .tl-a__head {
+    position: absolute;
+    left: var(--gutter);
+    top: calc(var(--gutter) + 4.5rem);
+  }
+  .tl-a__marker {
+    position: absolute;
+    left: 50%;
+    top: calc(56% - 3.2rem);
+    translate: -50% 0;
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+  .tl-a__rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56%;
+    border-top: 3px dashed currentColor;
+    transform-origin: 0 50%;
+  }
+  .tl-a__track {
+    --stop: 34vw;
+    position: absolute;
+    top: 56%;
+    left: calc(50% - var(--stop) / 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+  }
+  .tl-a__stop {
+    position: relative;
+    width: var(--stop);
+    flex: none;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .tl-a__icon {
+    position: absolute;
+    bottom: calc(100% + 4.5rem);
+    width: 84px;
+    height: 84px;
+  }
+  .tl-a__dot {
+    width: 18px;
+    height: 18px;
+    margin-top: -10.5px;
+    background: var(--slide-ink);
+    box-shadow: 0 0 0 5px var(--slide-bg);
+  }
+  .tl-a__year {
+    margin-top: 1.2rem;
+    font-size: clamp(3rem, 7vw, 7rem);
+    line-height: 1;
+  }
+  .tl-a__text {
+    max-width: 15em;
+    margin: 0.8rem 0 0;
+  }
+
+  /* Phones: one stop fills the width, the neighbours just peek in. */
+  @media (max-width: 720px) {
+    .tl-a__track {
+      --stop: 72vw;
+    }
+    .tl-a__icon {
+      width: 64px;
+      height: 64px;
+      bottom: calc(100% + 3.8rem);
+    }
+    .tl-a__year {
+      font-size: 3.5rem;
+    }
+    .tl-a__text {
+      font-size: 1.1rem;
+      padding: 0 0.5rem;
+    }
+  }
+
+</style>
