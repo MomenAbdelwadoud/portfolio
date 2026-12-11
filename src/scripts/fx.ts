@@ -102,7 +102,8 @@ export function typeChars(
   pos: Pos = ">",
   opts: { stagger?: number } = {},
 ) {
-  const s = split(el, { type: "chars" });
+  // Words are split too, so a wrapped line breaks between words, never inside one.
+  const s = split(el, { type: "words,chars" });
   gsap.set(s.chars, { autoAlpha: 0 });
   tl.to(
     s.chars,

@@ -9,16 +9,20 @@ import { site } from "../data/site";
     <span class="nav__chapter" data-chapter></span>
   </div>
   <div class="nav__right">
-    <a class="nav__icon" href={site.github} target="_blank" rel="noopener" aria-label="GitHub">
-      <PixelIcon name="github" />
-    </a>
-    <a class="nav__icon" href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
-      <PixelIcon name="linkedin" />
-    </a>
-    <button class="nav__btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">dark</button>
-    <button class="nav__btn" type="button" data-index-toggle aria-expanded="false" aria-controls="index">index</button>
+    <!-- Sun and moon side by side; the current theme's icon is lit. -->
+    <button class="nav__btn nav__theme" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+      <span class="nav__ic nav__sun"><PixelIcon name="sun" /></span>
+      <span class="nav__ic nav__moon"><PixelIcon name="moon" /></span>
+    </button>
+    <button class="nav__btn" type="button" data-index-toggle aria-label="Index" aria-expanded="false" aria-controls="index">
+      <span class="nav__ic"><PixelIcon name="menu" /></span>
+    </button>
   </div>
 </header>
 <nav class="index" id="index" aria-label="Chapters" hidden>
   <ol data-index-list></ol>
+  <div class="index__links">
+    <a href={site.github} target="_blank" rel="noopener"><span class="nav__ic"><PixelIcon name="github" /></span>GitHub</a>
+    <a href={site.linkedin} target="_blank" rel="noopener"><span class="nav__ic"><PixelIcon name="linkedin" /></span>LinkedIn</a>
+  </div>
 </nav>

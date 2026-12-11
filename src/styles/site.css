@@ -236,15 +236,6 @@ html:not(.is-ready) #stage {
   opacity: 0.75;
   white-space: nowrap;
 }
-.nav__icon {
-  display: block;
-  width: 26px;
-  height: 26px;
-  transition: transform 0.15s steps(2);
-}
-.nav__icon:hover {
-  transform: translateY(-2px);
-}
 .nav__btn {
   font: inherit;
   font-family: var(--font-mono);
@@ -265,6 +256,27 @@ html:not(.is-ready) #stage {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 currentColor;
 }
+.nav__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.5rem;
+}
+.nav__ic {
+  display: block;
+  width: 18px;
+  height: 18px;
+  --icon-accent: currentColor;
+}
+/* The theme you're in is lit, the other one waits dimmed. */
+.nav__theme .nav__ic {
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+:root:not([data-theme="dark"]) .nav__sun,
+:root[data-theme="dark"] .nav__moon {
+  opacity: 1;
+}
 
 /* Phones: the chapter label tucks under the brand so the buttons keep their room. */
 @media (max-width: 600px) {
@@ -276,12 +288,17 @@ html:not(.is-ready) #stage {
     align-items: flex-start;
     gap: 0.2rem;
   }
-  .nav__right {
-    gap: 0.8rem;
+  /* Safety net: a long chapter title ends in "…" instead of pushing the buttons. */
+  .nav__left {
+    min-width: 0;
   }
-  .nav__icon {
-    width: 22px;
-    height: 22px;
+  .nav__chapter {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav__right {
+    gap: 0.7rem;
   }
 }
 
@@ -298,6 +315,22 @@ html:not(.is-ready) #stage {
   box-shadow: 5px 5px 0 var(--ink);
   font-family: var(--font-mono);
   font-size: var(--fs-aside);
+}
+.index__links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.4rem 0.2rem;
+  border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.index__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+.index__links a:hover {
+  text-decoration: underline;
 }
 .index[hidden] {
   display: none;

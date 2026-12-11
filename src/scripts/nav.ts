@@ -10,8 +10,9 @@ export function setupNav(site: Site) {
   const list = index.querySelector("[data-index-list]")!;
 
   // ---- theme ----
+  // The lit icon is pure CSS (it follows html[data-theme]); this keeps the state readable.
   const paintThemeBtn = () =>
-    (themeBtn.textContent = root.dataset.theme === "dark" ? "light" : "dark");
+    themeBtn.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
   paintThemeBtn();
   themeBtn.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";

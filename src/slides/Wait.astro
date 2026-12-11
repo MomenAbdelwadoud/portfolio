@@ -13,15 +13,11 @@ const mock = "ThIs iS a poRtFolIo yOu sHoULd shoWCasE yoUr pRoJecTS inSTeaD";
   <div class="variant wait-a" data-out="blocks">
     <ol class="wait-a__chat">
       <li class="wait-a__msg wait-a__m1">
-        <span class="wait-a__avatar" aria-hidden="true">
-          🤓
-        </span>
+        <span class="aside wait-a__name">Correct Person</span>
         <p class="wait-a__bubble t-xl">buT WaIT!</p>
       </li>
       <li class="wait-a__msg wait-a__m2">
-        <span class="wait-a__avatar" aria-hidden="true">
-          🤓
-        </span>
+        <span class="aside wait-a__name">Correct Person</span>
         <p class="wait-a__bubble t-l">
           {mock} <span class="wait-a__finger">☝️🤓</span>
         </p>
@@ -48,19 +44,15 @@ const mock = "ThIs iS a poRtFolIo yOu sHoULd shoWCasE yoUr pRoJecTS inSTeaD";
   }
   .wait-a__msg {
     display: flex;
-    align-items: flex-end;
-    gap: 1.2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
     transform-origin: 0 100%;
   }
-  .wait-a__avatar {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    font-size: 2.8rem;
-    background: var(--c-paper);
-    border: 3px solid var(--slide-ink);
+  .wait-a__name {
+    padding: 0.15rem 0.5rem;
+    background: var(--slide-ink);
+    color: var(--slide-bg);
   }
   .wait-a__bubble {
     margin: 0;

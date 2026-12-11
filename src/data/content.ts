@@ -87,7 +87,7 @@ export const tools: Tool[] = [
   { name: "I use Arch BTW", url: "https://omarchy.org/", icon: "arch" },
   { name: "T3 Code", url: "https://t3.codes/", badge: "T3" },
   { name: "Hermes", url: "https://hermesagent.com/", icon: "hermes" },
-  { name: "Zed", url: "https://zed.dev/", icon: "zed" },
+  { name: "Zed Editor", url: "https://zed.dev/", icon: "zed" },
   { name: "Bun", url: "https://bun.com/", icon: "bun" },
   {
     name: "ESP32",
