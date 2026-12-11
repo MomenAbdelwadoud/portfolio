@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Splash from "../components/Splash.astro";
+import Nav from "../components/Nav.astro";
+import Work from "../components/Work.astro";
+import Hero from "../slides/Hero.astro";
+import What from "../slides/What.astro";
+import Intro from "../slides/Intro.astro";
+import Timeline from "../slides/Timeline.astro";
+import Feedback from "../slides/Feedback.astro";
+import Links from "../slides/Links.astro";
+import Tech from "../slides/Tech.astro";
+import Setup from "../slides/Setup.astro";
+import Wait from "../slides/Wait.astro";
+import Showcase from "../slides/Showcase.astro";
+import Ai from "../slides/Ai.astro";
+import Point from "../slides/Point.astro";
+import GoodAt from "../slides/GoodAt.astro";
+import Contact from "../slides/Contact.astro";
+import { points } from "../data/content";
+---
+
+<Base>
+  <Splash />
+  <Nav />
+  <main id="stage">
+    <Hero />
+    <What />
+    <Intro />
+    <Timeline />
+    <Feedback />
+    <Links />
+    <Tech />
+    <Setup />
+    <Wait />
+    <Showcase />
+    <Ai />
+    {points.map((p, i) => (
+      <Point point={p} index={i} />
+    ))}
+    <GoodAt />
+    <Contact />
+  </main>
+  <div id="fx" aria-hidden="true"></div>
+  <Work />
+</Base>
+
+<script>
+  import "../scripts/main";
+</script>

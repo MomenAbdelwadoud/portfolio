@@ -1,0 +1,151 @@
+---
+// Fake agent output for version B: scrolls by too fast to read, which is the point.
+const code = [
+  "✓ scaffolded todo-app (412 files)",
+  "✓ installed 1,284 packages",
+  "+ src/components/TodoList.tsx",
+  "+ src/components/TodoItem.tsx",
+  "+ src/hooks/useTodos.ts",
+  "+ src/api/todos.controller.ts",
+  "+ prisma/schema.prisma",
+  "+ tests/todos.spec.ts (48 passing)",
+  "+ Dockerfile",
+  "+ .github/workflows/ci.yml",
+  "✓ deployed to production",
+  "✓ done in 4.2s",
+];
+---
+
+<section
+  class="slide ai"
+  data-slide="ai"
+  data-title="the AI part"
+  data-color="night"
+>
+  <!-- An agent builds an app in four seconds, "building" gets struck out, then you fall into "matters?" -->
+  <div class="variant" data-out="zoom">
+    <div class="ai__term">
+      <p class="ai__prompt">&gt; build me a todo app</p>
+      <div class="ai__window">
+        <ol class="ai__log">
+          {code.map((l) => (
+            <li>{l}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div class="ai__text">
+      <p class="t-l ai__l1">This is the age of AI.</p>
+      <p class="t-l ai__l2">
+        The{" "}
+        <span class="ai__strike">
+          "building"<i aria-hidden="true"></i>
+        </span>{" "}
+        part isn't the important part anymore.<sup class="ai__star" aria-hidden="true">*</sup>
+      </p>
+      <p class="t-xl ai__l3">
+        <span class="ai__so">So what actually </span>
+        <span data-zoom>
+          <span class="ai__matters">matters?</span>
+        </span>
+      </p>
+      <p class="aside ai__fine">* in my opinion</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai__term {
+    position: absolute;
+    left: var(--gutter);
+    top: 50%;
+    translate: 0 -50%;
+    width: 38vw;
+    padding: 1.2rem 1.4rem;
+    border: 3px solid var(--slide-ink);
+    font-family: var(--font-mono);
+    font-size: clamp(0.85rem, 1.2vw, 1.15rem);
+    line-height: 1.7;
+  }
+  .ai__prompt {
+    margin: 0 0 0.8rem;
+    color: var(--c-lime);
+  }
+  .ai__window {
+    height: 12em;
+    overflow: hidden;
+  }
+  .ai__log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    opacity: 0.85;
+  }
+  .ai__text {
+    position: absolute;
+    left: 46vw;
+    right: 6vw;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .ai__strike {
+    position: relative;
+    white-space: nowrap;
+  }
+  .ai__strike i {
+    position: absolute;
+    left: -0.05em;
+    right: -0.05em;
+    top: 52%;
+    height: 0.12em;
+    background: var(--c-tomato);
+    transform-origin: 0 50%;
+  }
+  .ai__star {
+    color: var(--c-yellow);
+    font-size: 0.6em;
+  }
+  .ai__l3 {
+    margin-top: 1.4rem;
+  }
+  .ai__fine {
+    opacity: 0.6;
+  }
+
+  /* Phones: the terminal and the text stack as one centred group. */
+  @media (max-width: 720px) {
+    .ai .variant {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.8rem;
+      padding: 5.5rem var(--gutter) 1.5rem;
+    }
+    .ai__term,
+    .ai__text {
+      position: static;
+      width: auto;
+      translate: none;
+    }
+    .ai__term {
+      padding: 0.8rem 1rem;
+      font-size: 0.8rem;
+    }
+    .ai__window {
+      height: 8em;
+    }
+    .ai__text {
+      gap: 0.9rem;
+    }
+    .ai__l1,
+    .ai__l2 {
+      font-size: 1.5rem;
+    }
+    .ai__l3 {
+      margin-top: 0.6rem;
+      font-size: 2.4rem;
+    }
+  }
+</style>

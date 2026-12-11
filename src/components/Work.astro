@@ -1,0 +1,149 @@
+---
+import { experiences } from "../archive/lists/experiences-list";
+---
+
+<!-- The "Resume" popup from the contact slide. It scrolls on its own; the slide engine ignores input inside it. -->
+<dialog class="work" id="work" aria-labelledby="work-title">
+  <div class="work__head">
+    <h2 class="t-l" id="work-title">Resume</h2>
+    <p class="aside work__sub">the classic version, since you asked</p>
+    <button class="work__close" type="button" data-close-work aria-label="Close">×</button>
+  </div>
+  <ol class="work__list">
+    {
+      experiences.map((x) => (
+        <li class="work__item">
+          <div class="work__meta">
+            <img class="work__logo" src={x.image} alt="" width="56" height="56" loading="lazy" />
+            <div>
+              <h3 class="work__company">
+                {x.link ? (
+                  <a href={x.link} target="_blank" rel="noopener">
+                    {x.company} ↗
+                  </a>
+                ) : (
+                  x.company
+                )}
+              </h3>
+              <p class="aside work__role">
+                {x.role} · {x.period}
+              </p>
+            </div>
+          </div>
+          <p class="work__desc">{x.description}</p>
+          <ul class="work__highlights">
+            {x.highlights.map((h) => (
+              <li set:html={h} />
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</dialog>
+
+<style>
+  .work {
+    width: min(56rem, 92vw);
+    max-height: min(86vh, 60rem);
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 12px 12px 0 var(--ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .work::backdrop {
+    background: color-mix(in srgb, var(--c-night) 70%, transparent);
+  }
+  .work[open] {
+    animation: work-in 0.25s steps(4);
+  }
+  @keyframes work-in {
+    from {
+      opacity: 0;
+      translate: 0 30px;
+    }
+  }
+  .work__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.2rem 1.6rem;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .work__sub {
+    opacity: 0.7;
+  }
+  .work__close {
+    margin-left: auto;
+    font: inherit;
+    font-size: 2rem;
+    line-height: 1;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .work__list {
+    margin: 0;
+    padding: 0.5rem 1.6rem 1.6rem;
+    list-style: none;
+  }
+  .work__item {
+    padding: 1.4rem 0;
+    border-bottom: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+  .work__item:last-child {
+    border-bottom: 0;
+  }
+  .work__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .work__logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border: 2px solid var(--ink);
+    background: #fff;
+    image-rendering: auto;
+  }
+  .work__company {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .work__company a {
+    text-decoration: none;
+  }
+  .work__company a:hover {
+    color: var(--accent);
+  }
+  .work__role {
+    opacity: 0.7;
+  }
+  .work__desc {
+    margin: 1rem 0 0.6rem;
+    font-size: 1.1rem;
+    line-height: 1.45;
+  }
+  .work__highlights {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.5rem;
+    line-height: 1.5;
+    list-style: square;
+  }
+  .work__highlights :global(b) {
+    font-weight: 650;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+</style>

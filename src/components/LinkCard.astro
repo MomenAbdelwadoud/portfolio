@@ -1,0 +1,66 @@
+---
+import type { Link } from "../data/content";
+import { coverSrcset } from "../lib/cover";
+
+interface Props {
+  link: Link;
+  class?: string;
+  style?: string;
+}
+const { link, class: cls = "", style } = Astro.props;
+---
+
+<a class={`card ${cls}`} href={link.url} target="_blank" rel="noopener" style={style}>
+  <span class="card__cover"><img src={link.cover} srcset={coverSrcset(link.cover)} sizes="(max-width: 720px) 36vw, 19rem" alt="" loading="lazy" decoding="async" /></span>
+  <span class="card__body">
+    <span class="card__title">{link.title}</span>
+    <span class="aside card__source">{link.source} <span aria-hidden="true">↗</span></span>
+  </span>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    text-decoration: none;
+    background: var(--c-paper);
+    color: var(--c-paper-ink);
+    border: 3px solid var(--c-paper-ink);
+    box-shadow: 6px 6px 0 var(--c-paper-ink);
+    transition:
+      translate 0.15s steps(2),
+      box-shadow 0.15s steps(2);
+  }
+  .card:hover,
+  .card:focus-visible {
+    translate: -3px -3px;
+    box-shadow: 9px 9px 0 var(--c-paper-ink);
+  }
+  .card__cover {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 3px solid var(--c-paper-ink);
+    background: var(--c-night);
+  }
+  .card__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card__body {
+    display: grid;
+    align-content: space-between;
+    gap: 0.6rem;
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+  .card__title {
+    font-weight: 650;
+    font-size: clamp(0.95rem, 1.2vw, 1.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .card__source {
+    opacity: 0.7;
+  }
+</style>

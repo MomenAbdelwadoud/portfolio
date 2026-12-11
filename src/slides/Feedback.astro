@@ -1,0 +1,131 @@
+---
+import PixelIcon from "../components/PixelIcon.astro";
+import { feedback } from "../data/feedback";
+
+// A: sticky notes slapped on a wall, loosely in a 2x2.
+// my: phone position, where the notes stack in a column under the title.
+const notes = [
+  { x: 27, y: 42, my: 31, r: -4, c: "paper" },
+  { x: 73, y: 38, my: 49, r: 3, c: "yellow" },
+  { x: 31, y: 76, my: 67, r: 2.5, c: "pink" },
+  { x: 70, y: 75, my: 85, r: -3, c: "mint" },
+];
+const initials = (n: string) =>
+  n
+    .replace(/\./g, "")
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("");
+---
+
+<section class="slide feedback" data-slide="feedback" data-title="testimonials" data-color="blue">
+  <!-- notes slap onto the wall in quick succession -->
+  <div class="variant fb-a" data-out="blocks">
+    <h2 class="t-xl fb-a__title">Don't take my word for it.</h2>
+    {
+      feedback.map((q, i) => {
+        const n = notes[i];
+        return (
+          <figure
+            class="fb-a__note"
+            style={`--x:${n.x}%;--y:${n.y}%;--my:${n.my}%;--r:${n.r}deg;--note:var(--c-${n.c});--note-ink:var(--c-${n.c}-ink)`}
+          >
+            <div class="fb-stars" aria-label="5 stars">
+              {[0, 1, 2, 3, 4].map(() => (
+                <PixelIcon name="star" />
+              ))}
+            </div>
+            <blockquote class="fb-a__text" dir={q.rtl ? "rtl" : "ltr"} lang={q.rtl ? "ar" : "en"}>
+              {q.text}
+            </blockquote>
+            <figcaption class="aside">
+              {q.name} · {q.role} · {q.year}
+            </figcaption>
+          </figure>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .fb-stars {
+    display: flex;
+    gap: 4px;
+    --icon-accent: var(--c-yellow);
+  }
+  .fb-stars :global(.px-icon) {
+    width: 18px;
+    height: 18px;
+    color: var(--c-paper-ink);
+  }
+
+  .fb-a__title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    white-space: nowrap;
+  }
+  .fb-a__note {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    rotate: var(--r);
+    width: min(34rem, 36vw);
+    margin: 0;
+    padding: 1.4rem 1.6rem 1.2rem;
+    display: grid;
+    gap: 0.9rem;
+    background: var(--note);
+    color: var(--note-ink);
+    border: 3px solid var(--note-ink);
+    box-shadow: 8px 8px 0 var(--c-night);
+  }
+  .fb-a__text {
+    margin: 0;
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .fb-a__text[dir="rtl"] {
+    font-size: clamp(1.3rem, 2.2vw, 2.2rem);
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .fb-a__note figcaption {
+    opacity: 0.75;
+  }
+
+  /* Phones: one column of compact notes. */
+  @media (max-width: 720px) {
+    .fb-a__title {
+      white-space: normal;
+      width: 88vw;
+      text-align: center;
+    }
+    .fb-a__note {
+      left: 50%;
+      top: var(--my);
+      width: 86vw;
+      padding: 0.7rem 0.9rem;
+      gap: 0.4rem;
+      box-shadow: 5px 5px 0 var(--c-night);
+    }
+    .fb-stars :global(.px-icon) {
+      width: 12px;
+      height: 12px;
+    }
+    .fb-a__text {
+      font-size: 1rem;
+    }
+    .fb-a__text[dir="rtl"] {
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+  }
+
+</style>

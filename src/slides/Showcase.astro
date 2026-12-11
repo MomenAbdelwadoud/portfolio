@@ -1,0 +1,123 @@
+---
+import { asks } from "../data/content";
+---
+
+<section class="slide showcase" data-slide="showcase" data-title="showcase" data-color="lime">
+  <!-- a search box whose suggestions scroll by; the query becomes the answer -->
+  <div class="variant show-b" data-out="blocks">
+    <div class="show-b__box">
+      <div class="show-b__input">
+        <span class="pixel show-b__glass" aria-hidden="true">⌕</span>
+        <span class="show-b__query">
+          <span class="show-b__q">What do you want me to showcase?</span>
+          <span class="show-b__a">I can build that.</span>
+        </span>
+        <span class="caret show-b__caret">▌</span>
+      </div>
+      <div class="show-b__drop">
+        <ol class="show-b__list">
+          {
+            asks.map((a) => (
+              <li class="show-b__item">
+                <span>{a}</span>
+                <span class="aside show-b__enter">↵</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .show-b__box {
+    position: absolute;
+    left: 50%;
+    top: 16%;
+    translate: -50% 0;
+    width: min(66rem, 80vw);
+  }
+  .show-b__input {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    background: var(--c-paper);
+    color: var(--c-paper-ink);
+    border: 3px solid var(--c-paper-ink);
+    box-shadow: 8px 8px 0 var(--c-paper-ink);
+    font-size: clamp(1.5rem, 3.2vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    position: relative;
+    z-index: 1;
+  }
+  .show-b__glass {
+    opacity: 0.5;
+  }
+  .show-b__query {
+    display: grid;
+  }
+  .show-b__query > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+  .show-b__drop {
+    height: 52vh;
+    margin: 0 12px 0 0;
+    overflow: hidden;
+    background: var(--c-paper);
+    color: var(--c-paper-ink);
+    border: 3px solid var(--c-paper-ink);
+    border-top: 0;
+    transform-origin: 50% 0;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .show-b__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .show-b__item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.9rem 1.4rem;
+    border-bottom: 2px dashed color-mix(in srgb, var(--c-paper-ink) 30%, transparent);
+    font-size: clamp(1rem, 1.6vw, 1.5rem);
+  }
+  .show-b__enter {
+    opacity: 0.45;
+  }
+
+  /* Phones: the query wraps instead of running off the box. */
+  @media (max-width: 720px) {
+    .show-b__box {
+      top: 15%;
+      left: var(--gutter);
+      right: var(--gutter);
+      width: auto;
+      translate: none;
+    }
+    .show-b__query {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .show-b__input {
+      gap: 0.6rem;
+      padding: 0.8rem 0.9rem;
+      font-size: 1.3rem;
+      box-shadow: 5px 5px 0 var(--c-paper-ink);
+    }
+    .show-b__query > span {
+      white-space: normal;
+    }
+    .show-b__drop {
+      height: 56vh;
+    }
+    .show-b__item {
+      padding: 0.7rem 0.9rem;
+      font-size: 0.95rem;
+    }
+  }
+</style>

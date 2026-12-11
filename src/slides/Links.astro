@@ -1,0 +1,86 @@
+---
+import LinkCard from "../components/LinkCard.astro";
+import { helpful } from "../data/content";
+
+// A hand of cards, fanned around a pivot below the screen. GSAP moves the slots, so the
+// cards inside keep their own CSS translate for the hover lift.
+const fan = helpful.map((_, i) => {
+  const mid = (helpful.length - 1) / 2;
+  return { r: (i - mid) * 7, x: (i - mid) * 15 };
+});
+---
+
+<section class="slide links" data-slide="links" data-title="good stuff" data-color="mint">
+  <!-- the links as a fanned hand of cards -->
+  <div class="variant links-b" data-out="shutter">
+    <header class="links-b__head">
+      <p class="aside">// recommended, no sponsors</p>
+      <h2 class="t-l links-b__title">Things that helped me become a slightly better person.</h2>
+      <p class="t-m links-b__sub">(I hope they help you too)</p>
+    </header>
+    <div class="links-b__hand">
+      {
+        helpful.map((l, i) => (
+          <div class="links-b__slot" style={`--r:${fan[i].r}deg;--x:${fan[i].x}vw;z-index:${i}`}>
+            <LinkCard link={l} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .links-b__head {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--gutter) + 5rem);
+    translate: -50% 0;
+    width: min(52rem, 80vw);
+    text-align: center;
+    display: grid;
+    gap: 0.8rem;
+    justify-items: center;
+  }
+  .links-b__sub {
+    opacity: 0.8;
+  }
+  .links-b__hand {
+    position: absolute;
+    left: 50%;
+    bottom: 16%;
+    width: 0;
+    height: 0;
+  }
+  .links-b__slot {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    --w: clamp(13rem, 18vw, 19rem);
+    width: var(--w);
+    margin-left: calc(var(--w) / -2);
+    transform-origin: 50% 160%;
+  }
+  .links-b__slot:hover {
+    z-index: 10 !important;
+  }
+
+  /* Phones: smaller cards in a tighter fan (links.ts squeezes the spread too). */
+  @media (max-width: 720px) {
+    .links-b__head {
+      width: 88vw;
+    }
+    .links-b__hand {
+      bottom: 14%;
+    }
+    .links-b__slot {
+      --w: 36vw;
+    }
+    .links-b__hand :global(.card__body) {
+      padding: 0.5rem;
+    }
+    .links-b__hand :global(.card__title) {
+      font-size: 0.8rem;
+    }
+  }
+</style>

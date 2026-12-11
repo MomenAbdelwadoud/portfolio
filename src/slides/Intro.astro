@@ -1,0 +1,201 @@
+---
+import PixelIcon from "../components/PixelIcon.astro";
+import type { IconName } from "../lib/pixel-icons";
+
+// The "so many open tabs" joke: a tab strip that keeps filling up until the tabs are unreadable.
+const tabs: { icon: IconName; title: string }[] = [
+  { icon: "laptop", title: "localhost:4321" },
+  { icon: "knight", title: "chess.com · daily puzzle" },
+  { icon: "chip", title: "esp32_datasheet_en.pdf" },
+  { icon: "terminal", title: "ArchWiki · pacman" },
+  { icon: "gamepad", title: "how to beat the second boss" },
+  { icon: "ramen", title: "anime to watch next (reddit)" },
+  { icon: "github", title: "issues · fix this later" },
+  { icon: "robot", title: "servo jitter fix?? forum" },
+  { icon: "coffee", title: "is 4 coffees too many" },
+  { icon: "sword", title: "best build for ..." },
+  { icon: "terminal", title: "dotfiles" },
+  { icon: "knight", title: "Sicilian defense explained" },
+  { icon: "chip", title: "i2c pull-up resistors" },
+  { icon: "laptop", title: "postgres EXPLAIN ANALYZE" },
+  { icon: "ramen", title: "one-pot ramen, 15 minutes" },
+  { icon: "github", title: "awesome-selfhosted" },
+  { icon: "robot", title: "PID tuning for dummies" },
+  { icon: "gamepad", title: "speedrun any% world record" },
+  { icon: "terminal", title: "hyprland window rules" },
+  { icon: "coffee", title: "pour-over ratio calculator" },
+  { icon: "chip", title: "why is my LED dim" },
+  { icon: "sword", title: "anime fight scene breakdown" },
+  { icon: "laptop", title: "CSS :has() is wild" },
+  { icon: "knight", title: "endgame tablebase" },
+  { icon: "github", title: "PR #412 · review requested" },
+  { icon: "robot", title: "local LLM benchmarks" },
+];
+const layers = ["Frontend", "Backend", "Infrastructure", "Databases"];
+---
+
+<section class="slide intro" data-slide="intro" data-title="intro" data-color="lilac">
+  <!-- A: one big line at a time, a tab strip that overflows, a stack that snaps together -->
+  <div class="variant intro-a" data-out="sweep">
+    <div class="intro-a__tabs" aria-hidden="true">
+      {
+        tabs.map((t) => (
+          <span class="intro-a__tab">
+            <span class="intro-a__fav"><PixelIcon name={t.icon} /></span>
+            <span class="intro-a__title">{t.title}</span>
+            <span class="intro-a__x">×</span>
+          </span>
+        ))
+      }
+    </div>
+
+    <div class="intro-a__lines">
+      <p class="t-xl intro-a__l1">Let's start with a quick introduction.</p>
+      <p class="intro-a__big intro-a__l2">
+        My name is <span class="pixel intro-a__name">Momen</span>, and I've been building things for quite a while now.
+      </p>
+      <p class="intro-a__big intro-a__l3">I tend to have many interests, and <em>so many</em> open tabs.</p>
+    </div>
+
+    <div class="intro-a__layers">
+      <div class="intro-a__copy">
+        <p class="t-l intro-a__l4">I'm not particularly attached to one layer of the stack.</p>
+        <p class="t-m intro-a__l5">I like understanding how the whole thing fits together.</p>
+      </div>
+      <div class="intro-a__stack" aria-label={layers.join(", ")}>
+        {layers.map((l, i) => <span class={`pixel intro-a__slab s${i}`}>{l}</span>)}
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .intro-a__tabs {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    top: calc(var(--gutter) + 4rem);
+    display: flex;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-aside);
+  }
+  .intro-a__tab {
+    flex: 0 1 15rem;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border: 2px solid currentColor;
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--slide-bg) 70%, var(--slide-ink));
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .intro-a__fav {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .intro-a__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .intro-a__x {
+    flex: none;
+    opacity: 0.6;
+  }
+
+  .intro-a__lines {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 8vw;
+    text-align: center;
+  }
+  .intro-a__lines > p {
+    grid-area: 1 / 1;
+    max-width: 16em;
+    margin: 0;
+  }
+  .intro-a__big {
+    font-size: clamp(2.25rem, 5.4vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .intro-a__name {
+    font-size: 1.15em;
+  }
+  .intro-a__l3 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .intro-a__layers {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 5vw;
+    padding: 0 8vw;
+  }
+  .intro-a__copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .intro-a__stack {
+    display: grid;
+    gap: 14px;
+  }
+  .intro-a__slab {
+    display: block;
+    padding: 1.1rem 1.4rem;
+    border: 3px solid currentColor;
+    box-shadow: 6px 6px 0 currentColor;
+    font-size: clamp(1.25rem, 2.4vw, 2.5rem);
+  }
+  .intro-a__slab.s0 {
+    background: var(--accent);
+    color: var(--c-paper-ink);
+    border-color: var(--c-paper-ink);
+    box-shadow: 6px 6px 0 var(--c-paper-ink);
+  }
+  .intro-a__slab.s1 {
+    background: var(--c-paper);
+    color: var(--c-paper-ink);
+    border-color: var(--c-paper-ink);
+    box-shadow: 6px 6px 0 var(--c-paper-ink);
+  }
+  .intro-a__slab.s2 {
+    background: var(--slide-ink);
+    color: var(--slide-bg);
+  }
+  .intro-a__slab.s3 {
+    background: var(--c-yellow);
+    color: var(--c-yellow-ink);
+    border-color: var(--c-yellow-ink);
+    box-shadow: 6px 6px 0 var(--c-yellow-ink);
+  }
+
+  /* Phones: fewer tabs (they'd run off the edge), and the stack goes under the copy. */
+  @media (max-width: 720px) {
+    .intro-a__tab:nth-child(n + 13) {
+      display: none;
+    }
+    .intro-a__layers {
+      grid-template-columns: 1fr;
+      align-content: center;
+      gap: 2rem;
+    }
+    .intro-a__slab {
+      padding: 0.7rem 1rem;
+    }
+  }
+</style>

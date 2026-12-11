@@ -1,0 +1,20 @@
+---
+import { iconSize, iconSvg, type IconName } from "../lib/pixel-icons";
+
+interface Props {
+  name: IconName;
+  label?: string;
+  class?: string;
+}
+const { name, label, class: className } = Astro.props;
+const n = iconSize(name);
+---
+
+<svg
+  class:list={["px-icon", className]}
+  viewBox={`0 0 ${n} ${n}`}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  set:html={iconSvg(name)}
+/>
