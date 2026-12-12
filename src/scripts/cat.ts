@@ -8,6 +8,13 @@ const AWAKE_FOR = 14_000;
  * for a while, then walks back to its corner and goes back to sleep. It only exists on the hero.
  */
 export function setupCat(site: Site) {
+  // On touch screens there is no cursor to chase, so once it's awake the hint says how to lead it.
+  const hint = document.querySelector<HTMLElement>("[data-cat-hint]");
+  const asleepText = hint?.textContent ?? "";
+  const setHint = (isAwake: boolean) => {
+    if (hint && matchMedia("(pointer: coarse)").matches)
+      hint.textContent = isAwake ? "(tap around, it follows you)" : asleepText;
+  };
   const corner = () => ({ x: innerWidth - 48, y: innerHeight - 40 });
   let awake = false;
   let timer = 0;
@@ -16,6 +23,7 @@ export function setupCat(site: Site) {
   const goHome = async () => {
     if (!cat) return;
     awake = false;
+    setHint(false);
     await cat.goTo(corner());
     cat?.update({ followCursor: false, idleThreshold: 1 });
   };
@@ -26,6 +34,7 @@ export function setupCat(site: Site) {
     cat.update({ followCursor: true, idleThreshold: undefined });
     cat.follow();
     cat.say("mrrp?");
+    setHint(true);
     clearTimeout(timer);
     timer = window.setTimeout(goHome, AWAKE_FOR);
   };
@@ -54,6 +63,7 @@ export function setupCat(site: Site) {
   const unmount = () => {
     clearTimeout(timer);
     awake = false;
+    setHint(false);
     cat?.destroy();
     cat = null;
   };

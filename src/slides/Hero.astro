@@ -43,10 +43,30 @@ const delay = (i: number) => `${(i * 0.137) % 0.48}s`;
     </div>
   </div>
 
-  <p class="aside hero__cat-hint" aria-hidden="true">(don't wake the cat)</p>
+  <button class="aside hero__boring" type="button" data-open-work>short boring version →</button>
+  <p class="aside hero__cat-hint" aria-hidden="true" data-cat-hint>(don't wake the cat)</p>
 </section>
 
 <style>
+  .hero__boring {
+    position: absolute;
+    left: var(--gutter);
+    bottom: calc(var(--gutter) + 0.6rem);
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    opacity: 0.55;
+    text-decoration: underline dashed;
+    text-underline-offset: 0.25em;
+    transition: opacity 0.15s;
+  }
+  .hero__boring:hover,
+  .hero__boring:focus-visible {
+    opacity: 1;
+    color: var(--accent);
+  }
   .hero__cat-hint {
     position: absolute;
     right: calc(var(--gutter) + 4.5rem);
@@ -102,6 +122,10 @@ const delay = (i: number) => `${(i * 0.137) % 0.48}s`;
     .hero__cat-hint {
       right: auto;
       left: var(--gutter);
+    }
+    /* Stacks above the cat hint, which takes the bottom-left corner here. */
+    .hero__boring {
+      bottom: calc(var(--gutter) + 2.4rem);
     }
   }
   @media (max-width: 720px) and (max-height: 640px) {

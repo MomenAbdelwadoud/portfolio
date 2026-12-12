@@ -1,5 +1,8 @@
 ---
 import { experiences } from "../archive/lists/experiences-list";
+import { feedback } from "../data/feedback";
+
+const references = feedback.filter((q) => q.linkedin);
 ---
 
 <!-- The "Resume" popup from the contact slide. It scrolls on its own; the slide engine ignores input inside it. -->
@@ -40,6 +43,21 @@ import { experiences } from "../archive/lists/experiences-list";
       ))
     }
   </ol>
+  <section class="work__refs" aria-labelledby="work-refs-title">
+    <h3 class="aside work__refs-title" id="work-refs-title">References</h3>
+    <ul class="work__refs-list">
+      {
+        references.map((r) => (
+          <li>
+            <a href={r.linkedin} target="_blank" rel="noopener">
+              {r.name} ↗
+            </a>
+            <span class="aside work__role">{r.role}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </dialog>
 
 <style>
@@ -141,6 +159,36 @@ import { experiences } from "../archive/lists/experiences-list";
     gap: 0.5rem;
     line-height: 1.5;
     list-style: square;
+  }
+  .work__refs {
+    margin: 0 1.6rem 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 3px solid var(--ink);
+  }
+  .work__refs-title {
+    margin: 0 0 0.8rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .work__refs-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2.4rem;
+  }
+  .work__refs-list li {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .work__refs-list a {
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .work__refs-list a:hover {
+    color: var(--accent);
   }
   .work__highlights :global(b) {
     font-weight: 650;

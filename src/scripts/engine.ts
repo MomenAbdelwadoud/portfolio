@@ -153,8 +153,9 @@ export async function buildSite(
   let lastWheel = 0;
   let lastAbs = 0;
   let lastFire = 0;
+  // Dialogs, the index and the cat (which you can drag around) handle their own input.
   const owned = (t: EventTarget | null) =>
-    !!(t as Element | null)?.closest?.("dialog, #index");
+    !!(t as Element | null)?.closest?.("dialog, #index, [data-oneko-cat]");
   addEventListener(
     "wheel",
     (e) => {
