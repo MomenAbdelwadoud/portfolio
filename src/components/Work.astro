@@ -72,6 +72,32 @@ const references = feedback.filter((q) => q.linkedin);
     overflow: auto;
     overscroll-behavior: contain;
   }
+  /* Pixel scrollbar: a square accent thumb with an ink outline, on a ruled track. */
+  .work::-webkit-scrollbar {
+    width: 16px;
+  }
+  .work::-webkit-scrollbar-track {
+    background: var(--bg);
+    border-left: 3px solid var(--ink);
+  }
+  .work::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border: 3px solid var(--ink);
+    border-right-width: 0;
+    border-radius: 0;
+  }
+  .work::-webkit-scrollbar-thumb:hover,
+  .work::-webkit-scrollbar-thumb:active {
+    background: var(--ink);
+  }
+  /* Firefox has no scrollbar parts to style; colours only. (Chrome would drop the rules above
+     if it saw these, hence the @supports.) */
+  @supports not selector(::-webkit-scrollbar) {
+    .work {
+      scrollbar-width: auto;
+      scrollbar-color: var(--accent) var(--bg);
+    }
+  }
   .work::backdrop {
     background: color-mix(in srgb, var(--c-night) 70%, transparent);
   }
