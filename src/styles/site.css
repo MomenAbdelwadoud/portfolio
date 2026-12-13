@@ -26,6 +26,18 @@ body {
   overscroll-behavior: none;
 }
 
+/* Pixel cursors in the chapter's colour (src/scripts/cursor.ts); plain ones until it runs. */
+html {
+  cursor: var(--cur-arrow, auto);
+}
+a,
+button,
+summary,
+label,
+[role="button"] {
+  cursor: var(--cur-hand, pointer);
+}
+
 a {
   color: inherit;
 }
@@ -244,7 +256,7 @@ html:not(.is-ready) #stage {
   background: none;
   border: 2px solid currentColor;
   padding: 0.35rem 0.7rem;
-  cursor: pointer;
+  cursor: var(--cur-hand, pointer);
   box-shadow: 3px 3px 0 currentColor;
   transition: transform 0.1s, box-shadow 0.1s;
 }
@@ -347,7 +359,7 @@ html:not(.is-ready) #stage {
   gap: 0.75rem;
   width: 100%;
   padding: 0.35rem 0.4rem;
-  cursor: pointer;
+  cursor: var(--cur-hand, pointer);
 }
 .index button::before {
   counter-increment: ch;

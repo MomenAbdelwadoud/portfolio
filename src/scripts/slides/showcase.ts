@@ -19,8 +19,8 @@ export const showcase: SlideBuilder = ({ tl, root, rest }) => {
     { autoAlpha: 1, y: 0, duration: 0.3 },
   );
   typeChars(tl, $(root, ".show-b__q"), ">", { stagger: 0.025 });
-  rest();
 
+  // The suggestions open straight after the question, in the same step.
   staggerIn(
     tl,
     [drop],

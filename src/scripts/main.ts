@@ -4,6 +4,7 @@ import { runSplash } from "./splash";
 import { setupNav } from "./nav";
 import { setupCat } from "./cat";
 import { setupFavicon } from "./favicon";
+import { setupCursor } from "./cursor";
 import { setupWork } from "./work";
 
 /** Same breakpoint as the phone layouts in the slide CSS. */
@@ -19,6 +20,7 @@ async function main() {
   setupNav(site);
   setupCat(site);
   setupFavicon(site);
+  setupCursor(site);
   setupWork();
   // Dev-only handle for headless layout checks.
   if (import.meta.env.DEV) (window as any).__site = site;

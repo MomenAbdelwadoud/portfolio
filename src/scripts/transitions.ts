@@ -169,10 +169,20 @@ const push: Transition = (tl, from, _root, to) => {
   return tl.duration() - 0.5;
 };
 
+/** Quick crossfade, for a short hand-off between two chapters. */
+const fade: Transition = (tl, from, _root, to) => {
+  const t0 = tl.duration();
+  tl.to(from, { autoAlpha: 0, duration: 0.3, ease: "power1.in" }, t0);
+  tl.set(to, { autoAlpha: 0 }, t0);
+  tl.to(to, { autoAlpha: 1, duration: 0.3, ease: "power1.out" }, t0 + 0.15);
+  return tl.duration();
+};
+
 export const transitions: Record<string, Transition> = {
   blocks,
   sweep,
   shutter,
   zoom,
   push,
+  fade,
 };
