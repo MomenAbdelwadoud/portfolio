@@ -3,7 +3,7 @@ import type { Chapter, Site } from "./engine";
 /**
  * Pixel cursors in the current chapter's colour, drawn by the browser (CSS `cursor: url()`),
  * so they never lag. X is the outline, . the fill; both get a one-pixel ink shadow down-right,
- * like the site's hard box-shadows. Drawn at 2px a pixel, so each stays within 32x32.
+ * like the site's hard box-shadows. Drawn at 2px a pixel, about 16-24px across.
  */
 const ARROW = [
   "X",
@@ -13,32 +13,50 @@ const ARROW = [
   "X...X",
   "X....X",
   "X.....X",
-  "X......X",
-  "X....XXXX",
-  "X.X..X",
-  "XX X..X",
-  "   X..X",
-  "    X..X",
-  "    X..X",
-  "     XX",
+  "X...XXX",
+  "X.X.X",
+  "XX X.X",
+  "    X.X",
+  "     X",
 ];
 
 const HAND = [
-  "    XX",
-  "   X..X",
-  "   X..X",
-  "   X..XXX",
-  "   X..X..XXX",
-  "   X..X..X..XX",
-  "XX X..X..X..X.X",
-  "X.XX..........X",
-  "X..X..........X",
-  " X............X",
-  "  X...........X",
-  "  X..........X",
-  "   X.........X",
-  "    X.......X",
-  "    XXXXXXXXX",
+  "   XX",
+  "  X..X",
+  "  X..XXX",
+  "  X..X..XX",
+  "XXX..X..X.X",
+  "X.X.......X",
+  "X.........X",
+  " X........X",
+  "  X......X",
+  "   X.....X",
+  "   XXXXXXX",
+];
+
+/** Open hand, over the cat. */
+const GRAB = [
+  "  X X X X",
+  " X.X.X.X.X",
+  " X.X.X.X.X",
+  "XX.X.X.X.X",
+  "X........X",
+  "X........X",
+  " X.......X",
+  "  X.....X",
+  "  XXXXXXX",
+];
+
+/** Closed fist, while carrying it. */
+const GRABBING = [
+  "  XXXXXXX",
+  " X.X.X.X.X",
+  "XX.......X",
+  "X........X",
+  "X........X",
+  " X.......X",
+  "  X.....X",
+  "  XXXXXXX",
 ];
 
 /** One rect per run of `ch` in each row, shifted by `d` cells. */
@@ -84,14 +102,20 @@ export function setupCursor(site: Site) {
       chapter.color === "paper" ? v("--accent") : v(`--c-${chapter.color}`);
     const ink = v(`--c-${chapter.color}-ink`);
     if (!fill || !ink) return;
-    root.style.setProperty(
-      "--cur-arrow",
-      `${url(svg(ARROW, fill, ink))} 1 1, auto`,
-    );
-    root.style.setProperty(
-      "--cur-hand",
-      `${url(svg(HAND, fill, ink))} 9 1, pointer`,
-    );
+    const set = (
+      name: string,
+      rows: string[],
+      hotspot: string,
+      fallback: string,
+    ) =>
+      root.style.setProperty(
+        name,
+        `${url(svg(rows, fill, ink))} ${hotspot}, ${fallback}`,
+      );
+    set("--cur-arrow", ARROW, "1 1", "auto");
+    set("--cur-hand", HAND, "7 1", "pointer");
+    set("--cur-grab", GRAB, "10 8", "grab");
+    set("--cur-grabbing", GRABBING, "10 8", "grabbing");
   };
 
   site.onChapter((c) => {

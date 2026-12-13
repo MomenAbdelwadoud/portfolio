@@ -37,6 +37,13 @@ label,
 [role="button"] {
   cursor: var(--cur-hand, pointer);
 }
+/* The cat library sets grab/grabbing inline, so these need !important to win. */
+[data-oneko-cat] {
+  cursor: var(--cur-grab, grab) !important;
+}
+[data-oneko-cat][style*="grabbing"] {
+  cursor: var(--cur-grabbing, grabbing) !important;
+}
 
 a {
   color: inherit;
